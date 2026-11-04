@@ -190,7 +190,7 @@ Scopes tagged `disabled` MUST be ignored; `extends-only` scopes apply only via e
 ```
 
 - `extends-only`: the scope's policies apply only through scopes that list it in `extends:`.
-- `disabled`: the scope is ignored; scopes that follow, extend or take their type from it become READ-ONLY.
+- `disabled`: the scope is ignored; enabled scopes that follow, extend or take their type from it become READ-ONLY, while a disabled scope may depend on other disabled scopes freely.
 - Scope authors declare `extends-only: true` in the scope `index.md` frontmatter when the scope is meant only to be extended; lint requires the root index tag to match.
 - The root index belongs to the consumer: packages ship it unmanaged so tags survive reinstalls.
 
@@ -217,6 +217,7 @@ The folder layout, file naming, and document format are designed so that AI agen
 - The canonical index per scope and type lists all XDRS elements with short descriptions, enabling agents to identify relevant records without reading every file.
 - The root index at `.xdrs/index.md` provides a single entry point for discovery.
 - Policy metadata gives agents a first-pass filter: check `valid-from` for the convergence date, then check `apply-to`, and finally the decision text itself to confirm the decision should be used in the current context. All documents present in the collection are considered active.
+- An optional, opt-in `sync-date` frontmatter field records when an element was last verified or reconciled against external entities (even if nothing changed). It is never added by default; compiled scopes set it in their scope index on every compile. See [_core-adr-policy-024](.xdrs/_core/adrs/principles/024-sync-date-frontmatter.md).
 - Decisions cross-reference each other by Policy ID rather than duplicating content, keeping individual files concise.
 - Subject folders reduce the search space when a query maps to a known domain.
 
