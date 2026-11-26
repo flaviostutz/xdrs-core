@@ -18,9 +18,15 @@ importers:
         specifier: ^10.2.5
         version: 10.2.5
     devDependencies:
+      agentme:
+        specifier: ^0.46.0
+        version: 0.46.0
       jest:
         specifier: ^29.7.0
         version: 29.7.0(@types/node@25.5.2)
+      xdrs-core:
+        specifier: ^0.56.1
+        version: 0.56.1
 
 packages:
 
@@ -323,6 +329,10 @@ packages:
 
   '@types/yargs@17.0.35':
     resolution: {integrity: sha512-qUHkeCyQFxMXg79wQfTtfndEC+N9ZZg76HJftDJp+qH2tV7Gj4OJi7l+PiWwJ+pWtW8GwSmqsDj/oymhrTWXjg==}
+
+  agentme@0.46.0:
+    resolution: {integrity: sha512-CxQpEVYjnvA6nIzwJEB9piaXsylPLuh9U42W2RtZ2+7DFJtfTS2ExyPw8QNckz8DlKcbRsjs/6cod28c1IvSMg==}
+    hasBin: true
 
   ansi-escapes@4.3.2:
     resolution: {integrity: sha512-gKXj5ALrKWQLsYG9jlTRmR/xKluxHV+Z9QEwNIgCfM1/uwPMCuzVVnh5mwTd+OuBZcwSIMbqssNWRm1lE51QaQ==}
@@ -1118,6 +1128,10 @@ packages:
     resolution: {integrity: sha512-7KxauUdBmSdWnmpaGFg+ppNjKF8uNLry8LyzjauQDOVONfFLNKrKvQOxZ/VuTIcS/gge/YNahf5RIIQWTSarlg==}
     engines: {node: ^12.13.0 || ^14.15.0 || >=16.0.0}
 
+  xdrs-core@0.56.1:
+    resolution: {integrity: sha512-p+ReeN/A7wYqWi8Ld+TOX+Wjf3YfWM38K4BkRbav6dlcgg+wbJFDBn+h3QgWvEgdbUQCVtnW3G8lMy+r2dGtBw==}
+    hasBin: true
+
   y18n@5.0.8:
     resolution: {integrity: sha512-0pfFzegeDWJHJIAmTLRP2DwHjdF5s7jo9tuztdQxAhINCdvS+3nGINqPd00AphqJR/0LhANUS6/+7SCb98YOfA==}
     engines: {node: '>=10'}
@@ -1575,6 +1589,10 @@ snapshots:
   '@types/yargs@17.0.35':
     dependencies:
       '@types/yargs-parser': 21.0.3
+
+  agentme@0.46.0:
+    dependencies:
+      filedist: 0.39.0
 
   ansi-escapes@4.3.2:
     dependencies:
@@ -2500,6 +2518,12 @@ snapshots:
     dependencies:
       imurmurhash: 0.1.4
       signal-exit: 3.0.7
+
+  xdrs-core@0.56.1:
+    dependencies:
+      filedist: 0.39.0
+      ignore: 7.0.5
+      minimatch: 10.2.5
 
   y18n@5.0.8: {}
 

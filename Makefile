@@ -44,5 +44,9 @@ publish:
 	fi
 
 bump:
+	# update filedist dependencies
 	pnpm add filedist@latest
 	pnpm install
+
+	# update agentme files
+	pnpm dlx filedist@latest update

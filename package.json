@@ -27,7 +27,9 @@
     "lib/**/*.js"
   ],
   "devDependencies": {
-    "jest": "^29.7.0"
+    "agentme": "^0.46.0",
+    "jest": "^29.7.0",
+    "xdrs-core": "^0.56.1"
   },
   "dependencies": {
     "filedist": "^0.39.0",

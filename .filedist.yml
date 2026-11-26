@@ -1,3 +1,6 @@
 version: 1
 sets:
-  - package: xdrs-core
+  - package: agentme
+    selector:
+      files:
+        - .xdrs/agentme/**
