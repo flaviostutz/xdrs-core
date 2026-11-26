@@ -16,10 +16,12 @@ sets:
           target: .agents/skills
       gitignore: false
 
+  # consumers get a generic root index, not this project's own one (which also lists agentme)
   - selector:
+      basedir: templates/root-index
       files:
-        - .xdrs/index.md
+        - index.md
     output:
-      path: .
+      path: .xdrs
       gitignore: false
       managed: false

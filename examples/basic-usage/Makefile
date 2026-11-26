@@ -13,6 +13,10 @@ test: clean install
 	! grep -e ".xdrs/index.md" .filedist.lock
 	test -e output/.xdrs/_core/adrs/principles/001-xdrs-standards.md
 	! grep -Eq "_local/(adrs|bdrs|edrs)/index\\.md" output/.xdrs/index.md
+
+	# the published root index must be the template, not this project's own .xdrs/index.md
+	diff ../../templates/root-index/index.md output/.xdrs/index.md
+	! grep -q "agentme" output/.xdrs/index.md
 	
 	pnpm exec xdrs-core install --output ./output
 

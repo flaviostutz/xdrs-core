@@ -19,7 +19,7 @@
   },
   "files": [
     ".xdrs/_core/**",
-    ".xdrs/index.md",
+    "templates/**",
     ".filedist-package.yml",
     "package.json",
     "AGENTS.md",

@@ -17,6 +17,13 @@ Defines how XDRS framework work
 
 ---
 
+### agentme
+
+Curated library of XDRs and skills encoding best practices for AI coding agents across JavaScript, Go, and Python projects.
+[View scope agentme](agentme/index.md)
+
+---
+
 [OTHER SCOPES HERE]
 
 ---
