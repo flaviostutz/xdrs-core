@@ -1,0 +1,7 @@
+version: 1
+# runs after every extraction; adds installed scopes to .xdrs/index.md
+postExtractCmd: ["pnpm", "exec", "xdrs-core", "index"]
+sets:
+  - package: xdrs-core
+    output:
+      path: .

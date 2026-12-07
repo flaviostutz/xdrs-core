@@ -60,7 +60,7 @@ The compilation process of a raw Decision Record is to distribute it into those 
    This installs:
      - `AGENTS.md` instructing agents to consult Policies before every request
      - `.xdrs/_core/` with the framework Policies, skills and articles
-     - `.xdrs/index.md` root index, installed unmanaged so you own it and list your scopes there
+     - `.xdrs/index.md` root index, installed unmanaged so you own it; installed scopes are added to it automatically
      - `.agents/skills/review` and `.agents/skills/write-xdrs-doc` symlinks so agents discover the main skills
 
 3. Run a prompt such as:
@@ -88,7 +88,8 @@ See [.xdrs/_core/adrs/index.md](.xdrs/_core/adrs/index.md) for the full list of 
 ## Examples
 
 - [examples/basic-usage](examples/basic-usage) shows the minimal consumer flow for installing the packaged `xdrs-core` tarball, extracting files, checking drift, and linting the resulting tree.
-- [examples/mydevkit](examples/mydevkit) shows a reusable extension package that uses `.filedistrc` as its package config source, composes `xdrs-core`, and ships its own named scope.
+- [examples/mydevkit](examples/mydevkit) shows a reusable extension package that uses `.filedist-package.yml` as its package config source, composes `xdrs-core`, ships its own named scope and syncs the consumer's root index through the `registerIndexSync` wrapper.
+- [examples/postextract-cmd](examples/postextract-cmd) shows a consumer running `filedist` directly and keeping the root index in sync with a `postExtractCmd`.
 - [examples/typed-scope](examples/typed-scope) shows `core`, `reference`, `platform` and `_local` scopes, a custom `business-area` scope type, and `follows`.
 - [examples/load-test](examples/load-test) generates a large synthetic XDRS tree to exercise the linter at scale.
 - For a fuller real-world package built on the same distribution model, see [flaviostutz/agentme](https://github.com/flaviostutz/agentme).
@@ -99,6 +100,10 @@ See [.xdrs/_core/adrs/index.md](.xdrs/_core/adrs/index.md) for the full list of 
 ### Multi-scope support
 
 Different teams at different organizational levels make decisions that apply to different audiences. XDRS are organized by scope (e.g. `_core`, `business-x`, `business-y-mobileapp`) so that each team owns its own decision space. Scopes can extend or override policies from broader scopes, with explicit precedence rules: scopes listed later in an index override those listed earlier.
+
+### Automatic root index
+
+The root index `.xdrs/index.md` lists every installed scope, in the right order, so agents always know which scopes exist. You don't maintain it by hand: when you install or update a package with `xdrs-core` (or any extension package built on it), each new scope is added as a block with its description and link. Blocks of scopes whose folder is gone are cleaned up, while your activation tags (`disabled`, `extends-only`) and hand-written text are left alone. Run it any time with `npx xdrs-core index`, skip it with `--index=false`. Details in [Root index sync](#root-index-sync).
 
 ### Scope types
 
@@ -193,6 +198,7 @@ Scopes tagged `disabled` MUST be ignored; `extends-only` scopes apply only via e
 - `disabled`: the scope is ignored; enabled scopes that follow, extend or take their type from it become READ-ONLY, while a disabled scope may depend on other disabled scopes freely.
 - Scope authors declare `extends-only: true` in the scope `index.md` frontmatter when the scope is meant only to be extended; lint requires the root index tag to match.
 - The root index belongs to the consumer: packages ship it unmanaged so tags survive reinstalls.
+- Installing or updating through `xdrs-core` (or any bin built on it) adds new scopes to the root index automatically. Existing blocks, tags and hand-edited text are kept. Run it manually with `npx xdrs-core index` and opt out with `--index=false`. See [Automatic root index](#automatic-root-index) and [Root index sync](#root-index-sync).
 
 See [_core-adr-policy-022](.xdrs/_core/adrs/principles/022-scope-activation.md), [_core-adr-policy-010](.xdrs/_core/adrs/principles/010-scope-governance.md) and [_core-adr-policy-011](.xdrs/_core/adrs/principles/011-core-scope-type.md).
 
@@ -320,12 +326,13 @@ flowchart LR
 
 The published package exposes the `xdrs-core` CLI.
 
-- `npx -y xdrs-core` (or `install`) installs or updates the managed XDRS files; `npx -y xdrs-core check` fails if managed files drifted from the package. Both are delegated to [filedist](https://github.com/flaviostutz/filedist) (run `--help` for all options).
+- `npx -y xdrs-core` (or `install`) installs or updates the managed XDRS files; `npx -y xdrs-core check` fails if managed files drifted from the package. Both are delegated to [filedist](https://github.com/flaviostutz/filedist) (run `--help` for all options). After a successful `install`, `update` or `remove` run through the `xdrs-core` bin, the root index is synced (see [Root index sync](#root-index-sync)); pass `--index=false` to skip it.
+- `npx -y xdrs-core index [path]` adds installed scopes to `.xdrs/index.md` and cleans up what is gone.
 - `npx -y xdrs-core lint [path]` validates the XDRS tree. Scopes whose files are listed in the `.filedist.lock` written by filedist are treated as external and skipped; use `--all` to include them.
 
 The `lint` command reads `.xdrs/**` (or `[path]` directly when it contains an `index.md`) and reports errors citing the violated Policy rule. It checks:
 
-- **Structure**: allowed scope, type and subject folders; canonical indexes present and linking every document; root index linking every scope exactly once with valid activation tags
+- **Structure**: allowed scope, type and subject folders; canonical indexes present and linking every document; root index linking every scope exactly once with valid activation tags, within the 2600 words limit
 - **Numbering**: unique numbers per element type, subject-based numbering ranges ([_core-adr-policy-017](.xdrs/_core/adrs/principles/017-policy-numbering-ranges.md))
 - **Document format**: Policy metadata (`valid-from`, `apply-to`), structured rule syntax, initiative `Expected end date`, skill `README.md`, word limits per element type
 - **Scope governance**: scope-type definitions and naming conventions, `follows`/`extends` targets, cycles and conflicts, local meta-policies, `compiled` scope meta-policy
@@ -337,7 +344,56 @@ Examples:
 npx -y xdrs-core lint .
 npx -y xdrs-core lint ./some-project
 pnpm exec xdrs-core lint .
+npx -y xdrs-core install --index=false
+npx -y xdrs-core index
+npx -y xdrs-core index ./some-project --verbose
+npx -y xdrs-core index --regenerate --cleanup-orphans=false
 ```
+
+### Root index sync
+
+`xdrs-core index [path]` keeps `.xdrs/index.md` aligned with the scope folders under `.xdrs/` ([_core-adr-policy-022](.xdrs/_core/adrs/principles/022-scope-activation.md), rules 10 to 13). `[path]` is the workspace folder (its `.xdrs` is used) or the XDRS root folder; `--output <dir>` is accepted as an alternative so the command can run as a `postExtractCmd`.
+
+- A folder under `.xdrs/` with an `index.md` is a scope, except `_local`, which is never listed. A new scope is inserted as a block (`### name`, description from its frontmatter, link) ordered by scope type (`core`, `reference`, `platform`, `standard`; a multi-type scope takes its latest type; custom and `compiled` types count as `standard`) and then by name, always before `_local`.
+- Scopes tagged `extends-only: true` get the `` `extends-only` `` tag and the activation legend.
+- Existing blocks, tags, order and hand-edited text are left alone; a scope that is linked outside a block is skipped with a warning.
+- Cleanup (disable with `--cleanup-orphans=false`) removes blocks whose scope folder is gone, the legacy `[OTHER SCOPES HERE]` placeholder, empty sections and duplicated `---`. It is skipped when no scope folder is found at all, so after a full `remove` (which deletes every scope folder) the old blocks stay until you run `npx xdrs-core index` with at least one scope present, or edit the file.
+- `--regenerate` also reorders blocks by scope type and fills missing descriptions.
+- The index is kept within 2600 words: the descriptions written by the tool are shortened evenly (ending with `[...]`, never below 10 words) and the command fails without writing when that is not enough.
+- The file is written only when its content changes, so a second run is a no-op.
+
+Ways to run it:
+
+```bash
+# 1. automatically: the xdrs-core bin and bins built on it sync after install, update and remove
+npx -y xdrs-core install
+
+# 2. manually, e.g. after adding scopes by hand
+npx -y xdrs-core index
+
+# 3. as a filedist postExtractCmd in .filedist.yml, when you run filedist directly
+#    postExtractCmd: ["npx", "xdrs-core", "index"]
+```
+
+Extension packages that ship their own `bin` can get the same behaviour with a three-line wrapper (declare `xdrs-core` as a peer dependency and do not ship a root index; it is created from the template when missing):
+
+```js
+#!/usr/bin/env node
+const { registerIndexSync } = require('xdrs-core');
+const args = registerIndexSync(process.argv.slice(2)); // strips --index=false, syncs on successful exit
+require('filedist').binpkg(__dirname, args);
+```
+
+The same logic is available as an API:
+
+```js
+const { syncRootIndex } = require('xdrs-core');
+
+const report = syncRootIndex('./my-project', { cleanupOrphans: true, regenerate: false });
+console.log(report.changed, report.added, report.removed, report.warnings);
+```
+
+If the sync fails after a successful install (for example, the index cannot fit in the word cap), the command prints the error and exits non-zero. Opt out with `--index=false` to manage the index by hand.
 
 ## Library Testing
 

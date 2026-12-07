@@ -1,0 +1,4 @@
+.xdrs
+.agents
+node_modules
+pnpm-lock.yaml

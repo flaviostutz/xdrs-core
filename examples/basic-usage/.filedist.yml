@@ -3,4 +3,3 @@ sets:
   - package: xdrs-core
     output:
       path: ./output
-      mutable: true

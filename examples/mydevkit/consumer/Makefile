@@ -14,7 +14,8 @@ test: clean install
 	test -e output/.xdrs/mydevkit/adrs/principles/001-publish-mydevkit-as-an-extension-package.md
 	test -e output/.xdrs/mydevkit/adrs/principles/articles/.assets/sample-package-asset.png
 	test -e output/.agents/skills/release-package/SKILL.md
-	grep -q "mydevkit/index.md" output/.xdrs/index.md
+	# the wrapper bin adds the installed scope to the root index (see _core-adr-policy-022.10)
+	grep -q "^\[View scope mydevkit\](mydevkit/index.md)$$" output/.xdrs/index.md
 	pnpm exec mydevkit check --output ./output
 	# consumer activation tags in the root index must survive a reinstall (see _core-adr-policy-022)
 	sed -i.bak 's|^\[View scope mydevkit\](mydevkit/index.md)$$|& `disabled`|' output/.xdrs/index.md && rm output/.xdrs/index.md.bak
@@ -22,6 +23,16 @@ test: clean install
 	pnpm exec mydevkit install --output ./output
 	grep -q 'mydevkit/index.md) `disabled`' output/.xdrs/index.md
 	pnpm exec mydevkit check --output ./output
+	# --index=false skips the root index sync
+	rm -rf output
+	pnpm exec mydevkit install --output ./output --index=false
+	! grep -q "mydevkit/index.md" output/.xdrs/index.md
+	pnpm exec mydevkit install --output ./output
+	grep -q "mydevkit/index.md" output/.xdrs/index.md
+	# the index command drops the block of a scope that is not installed anymore
+	rm -rf output/.xdrs/mydevkit
+	pnpm exec xdrs-core index ./output
+	! grep -q "mydevkit/index.md" output/.xdrs/index.md
 	@echo "All tests passed!"
 
 lint: clean install

@@ -24,10 +24,6 @@ Curated library of XDRs and skills encoding best practices for AI coding agents 
 
 ---
 
-[OTHER SCOPES HERE]
-
----
-
 ### _local (reserved)
 
 _local scope is the default scope for new xdrs and might override other scope decisions. These decisions are local and are not supposed to be shared in other contexts.

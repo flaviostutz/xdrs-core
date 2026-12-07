@@ -24,11 +24,12 @@ published `xdrs-core` package with the local `mydevkit` scope.
 ### Details
 
 - The package MUST keep its extraction rules in `.filedist-package.yml`.
-- The package MUST expose a thin `bin/filedist.js` wrapper so consumers run `extract` and `check`
+- The package MUST expose a thin `bin/mydevkit.js` wrapper so consumers run `install` and `check`
   through the package name.
 - The package MUST keep authored records under `.xdrs/mydevkit/**`.
-- The package MUST provide a root `.xdrs/index.md` that includes both `_core` and `mydevkit`
-  canonical indexes.
+- The package MUST NOT ship a root `.xdrs/index.md`; its wrapper MUST call `registerIndexSync` from
+  `xdrs-core` so `_core` and `mydevkit` are listed in the consumer's root index after install.
+- The package MUST declare `xdrs-core` as a peer dependency.
 - Consumer projects SHOULD install both `mydevkit` and `xdrs-core` when they also want the
   `xdrs-core lint` command available directly.
 

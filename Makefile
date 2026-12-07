@@ -14,6 +14,7 @@ lint: build
 test: build
 	make test-lib
 	make -C examples/basic-usage test
+	make -C examples/postextract-cmd test
 	make -C examples/mydevkit test
 	make -C examples/typed-scope test
 
@@ -26,6 +27,7 @@ test-integration:
 clean:
 	rm -rf dist node_modules tmp city-traffic
 	make -C examples/basic-usage clean
+	make -C examples/postextract-cmd clean
 	make -C examples/mydevkit clean
 
 install:

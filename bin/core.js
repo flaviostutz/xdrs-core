@@ -2,11 +2,15 @@
 'use strict';
 
 const { runLintCli } = require('../lib/lint');
+const { registerIndexSync, runIndexCli } = require('../lib/rootIndex');
 
 const args = process.argv.slice(2);
 
 if (args[0] === 'lint') {
 	process.exitCode = runLintCli(args.slice(1));
+} else if (args[0] === 'index') {
+	process.exitCode = runIndexCli(args.slice(1));
 } else {
-	require('filedist').binpkg(__dirname, args);
+	// the root index is synced when the process exits, unless disabled with --index=false
+	require('filedist').binpkg(__dirname, registerIndexSync(args));
 }

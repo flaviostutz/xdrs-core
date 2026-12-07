@@ -19,11 +19,11 @@ defined in [_core-adr-policy-001](../../../../_core/adrs/principles/001-xdrs-sta
 
 The package shape used by this repository is the simplest reference implementation: the published
 artifact is a regular npm package with a `files` whitelist, a thin CLI entrypoint, and `filedist`
-configuration embedded in [package.json](../../../../../package.json). The important parts are:
+configuration in [.filedist-package.yml](../../../../../.filedist-package.yml). The important parts are:
 
 - include the shipped XDRS tree, agent instruction files, and CLI files in `files`
-- expose `bin/filedist.js` as the package `bin` so consumers run the package through the same
-  `extract` and `check` interface
+- expose a `bin` that wraps `filedist` so consumers run the package through the same
+  `install` and `check` interface
 - define one `filedist.sets` entry for managed files and another for editable local overrides
 
 For a minimal consumer flow, see [examples/basic-usage/package.json](../../../../../examples/basic-usage/package.json) and
@@ -31,17 +31,29 @@ For a minimal consumer flow, see [examples/basic-usage/package.json](../../../..
 
 ### Separate managed files from local overrides
 
-This repository's `filedist` config in [package.json](../../../../../package.json) shows the key
+This repository's [.filedist-package.yml](../../../../../.filedist-package.yml) shows the key
 pattern:
 
-- managed set: ships `AGENTS.md` and `.xdrs/**`, while excluding `.xdrs/index.md`
-- keep-existing set: ships `.xdrs/index.md` with `managed=false` and `keepExisting=true`
+- managed set: ships `AGENTS.md` and `.xdrs/_core/**`
+- unmanaged set: ships the root index template as `.xdrs/index.md` with `managed: false`, so the
+  consumer owns it
 
-That split matters because consumers need some files to stay under package control and others to
-remain editable in their own repository. The current example verifies exactly that behavior in
-[examples/basic-usage/Makefile](../../../../../examples/basic-usage/Makefile) by re-extracting into its
-consumer `output/` directory and asserting that local edits to `.xdrs/index.md` survive
-`extract --keep-existing` while managed files are still checked for drift.
+Your extension package does not ship a root index. Compose `xdrs-core` in your
+`.filedist-package.yml` and use a `bin` that syncs the consumer's root index after install, update
+and remove (see _core-adr-policy-022), declaring `xdrs-core` as a peer dependency:
+
+```js
+#!/usr/bin/env node
+const { registerIndexSync } = require('xdrs-core');
+const args = registerIndexSync(process.argv.slice(2));
+require('filedist').binpkg(__dirname, args);
+```
+
+The sync adds your scope to the consumer's `.xdrs/index.md`, keeping tags and hand-edited text.
+Consumers can skip it with `--index=false`. The working setup is in
+[examples/mydevkit](../../../../../examples/mydevkit), and
+[examples/basic-usage/Makefile](../../../../../examples/basic-usage/Makefile) asserts that local edits
+to `.xdrs/index.md` survive reinstalls while managed files are still checked for drift.
 
 ### Keep DRs, Research documents, skills, and articles together
 

@@ -38,6 +38,26 @@ test: clean install
 	chmod +w output/AGENTS.md
 	echo "## CUSTOM SECTION" >> output/AGENTS.md
 	! pnpm exec xdrs-core check --output ./output
+
+	# installing next to a new scope adds it to the root index (see _core-adr-policy-022.10)
+	mkdir -p output/.xdrs/acme
+	printf -- '---\nname: acme\ndescription: Acme scope\nscope-type: standard\n---\n\n# acme\n' > output/.xdrs/acme/index.md
+	pnpm exec xdrs-core install --output ./output
+	grep -q '^\[View scope acme\](acme/index.md)$$' output/.xdrs/index.md
+
+	# --index=false leaves the root index untouched, the next sync drops the block of the scope that is gone
+	rm -rf output/.xdrs/acme
+	pnpm exec xdrs-core install --output ./output --index=false
+	grep -q 'acme/index.md' output/.xdrs/index.md
+	pnpm exec xdrs-core install --output ./output
+	! grep -q 'acme/index.md' output/.xdrs/index.md
+
+	# an index from an older xdrs-core release (with the placeholder section) is cleaned on the next sync
+	printf '\n[OTHER SCOPES HERE]\n\n---\n' >> output/.xdrs/index.md
+	grep -q 'OTHER SCOPES HERE' output/.xdrs/index.md
+	pnpm exec xdrs-core install --output ./output
+	! grep -q 'OTHER SCOPES HERE' output/.xdrs/index.md
+	pnpm exec xdrs-core lint ./output
 	@echo "All tests passed!"
 
 install:

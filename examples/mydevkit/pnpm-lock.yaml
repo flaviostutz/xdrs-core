@@ -9,8 +9,11 @@ importers:
   .:
     dependencies:
       filedist:
-        specifier: ^0.33.0
-        version: 0.33.0
+        specifier: ^0.39.0
+        version: 0.39.0
+      xdrs-core:
+        specifier: '*'
+        version: 0.56.2
 
 packages:
 
@@ -25,8 +28,8 @@ packages:
     resolution: {integrity: sha512-VZznLgtwhn+Mact9tfiwx64fA9erHH/MCXEUfB/0bX/6Fz6ny5EGTXYltMocqg4xFAQZtnO3DHWWXi8RiuN7cQ==}
     engines: {node: 18 || 20 || >=22}
 
-  filedist@0.33.0:
-    resolution: {integrity: sha512-YHH2bpL1GR+goyUJrkQZkjojFtpHROdmFQraewMRVWUdgo1WlUBP76Wmqz73wfp8WdljUyTIl4yGsnukGCdq2Q==}
+  filedist@0.39.0:
+    resolution: {integrity: sha512-yzKZ9p15RNspCGYCvKlx8of/n7h+DHuBHkQRHxVjx5eNERz7uvoDGs11vgGcw4k9QRrrErdt7t9Rwp+Wetbzsw==}
     hasBin: true
 
   ignore@7.0.5:
@@ -52,6 +55,10 @@ packages:
     engines: {node: '>=10'}
     hasBin: true
 
+  xdrs-core@0.56.2:
+    resolution: {integrity: sha512-01ehhjArIdoxPBbLS7GCIzBjTwXe7aRdJqgy2AuwwE+ydTQkNBg0MPLqvc+EopYjmYZcpdU1U8IB3atAQEESdA==}
+    hasBin: true
+
 snapshots:
 
   argparse@2.0.1: {}
@@ -62,7 +69,7 @@ snapshots:
     dependencies:
       balanced-match: 4.0.4
 
-  filedist@0.33.0:
+  filedist@0.39.0:
     dependencies:
       ignore: 7.0.5
       js-yaml: 4.1.1
@@ -86,3 +93,9 @@ snapshots:
   package-manager-detector@1.6.0: {}
 
   semver@7.7.4: {}
+
+  xdrs-core@0.56.2:
+    dependencies:
+      filedist: 0.39.0
+      ignore: 7.0.5
+      minimatch: 10.2.5

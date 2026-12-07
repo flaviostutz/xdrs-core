@@ -1,19 +1,8 @@
 sets:
   - package: xdrs-core
-    selector:
-      exclude:
-        - .xdrs/index.md
     output:
       path: .
       gitignore: false
-
-  - selector:
-      files:
-        - .xdrs/index.md
-    output:
-      path: .
-      gitignore: false
-      managed: false
 
   - selector:
       files:

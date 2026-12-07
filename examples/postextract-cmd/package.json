@@ -1,0 +1,9 @@
+{
+  "name": "postextract-cmd",
+  "version": "1.0.0",
+  "description": "Consumer that keeps its root index in sync through a filedist postExtractCmd",
+  "dependencies": {
+    "filedist": "^0.39.0",
+    "xdrs-core": "file:../../dist/xdrs-core-0.0.1.tgz"
+  }
+}
