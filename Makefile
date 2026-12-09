@@ -10,6 +10,9 @@ lint: build
 	make -C examples/mydevkit lint
 	node ./lib/lint.js examples/mydevkit/consumer/output
 	make -C examples/load-test lint
+	make -C examples/skill-bundling lint
+	# every bundle.mk is a byte-identical copy of one template (_core-adr-policy-021)
+	test "$$(find . -name bundle.mk -not -path '*/node_modules/*' -not -path '*/dist/*' -not -path '*/.tmp/*' -exec md5sum {} + | cut -d' ' -f1 | sort -u | wc -l)" = 1
 
 test: build
 	make test-lib
@@ -17,6 +20,7 @@ test: build
 	make -C examples/postextract-cmd test
 	make -C examples/mydevkit test
 	make -C examples/typed-scope test
+	make -C examples/skill-bundling test
 
 test-lib:
 	pnpm exec jest --runInBand --testRegex=".*/lib/.*\.test\.js$$" --testPathIgnorePatterns="node_modules" --verbose
@@ -29,6 +33,7 @@ clean:
 	make -C examples/basic-usage clean
 	make -C examples/postextract-cmd clean
 	make -C examples/mydevkit clean
+	make -C examples/skill-bundling clean
 
 install:
 # 	pnpm add filedist@file:../filedist/lib/dist/filedist-0.0.1.tgz

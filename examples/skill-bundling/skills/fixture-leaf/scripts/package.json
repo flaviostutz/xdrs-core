@@ -1,0 +1,11 @@
+{
+  "name": "fixture-leaf-scripts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fixture for _core-adr-policy-021: one runtime dependency, pinned",
+  "packageManager": "pnpm@10.14.0",
+  "license": "MIT",
+  "dependencies": {
+    "ms": "2.1.3"
+  }
+}
