@@ -1,6 +1,6 @@
 version: 1
 sets:
-  - package: agentme
+  - package: git:https://github.com/flaviostutz/agentme.git@main
     selector:
       files:
         - .xdrs/agentme/**
