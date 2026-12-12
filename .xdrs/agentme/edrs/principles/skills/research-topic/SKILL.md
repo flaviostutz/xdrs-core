@@ -4,18 +4,19 @@ description: >
   Researches a vague idea or problem: frames the real problem and intention, maps the landscape,
   tests hypotheses against checked sources including contradicting evidence, optionally explores
   solutions, and ends with a proposal draft. Activate when the user asks to research, investigate,
-  explore or understand a topic, problem or option before deciding or planning.
+  explore or understand a topic, problem or option before deciding or planning. For a scholarly
+  literature review (papers, citations, state of the art) use perform-literature-review instead.
 metadata:
   author: flaviostutz
-  version: "1.3.0"
-  updated: 2026-10-23
+  version: "1.4.2"
+  updated: 2026-12-09
 ---
 
 ## Overview
 
 Turns a vague idea into a grounded overview of the subject through eight gated phases: framing, landscape, pillars, hypotheses, fact-finding, synthesis, optional solution exploration, and close-out. The agent does the searching and reading; the person decides what the real problem is, which sources are worth checking, and what to do with the result. Every fact carries a source tag, and claims that come only from model knowledge never count as evidence.
 
-The output is a proposal draft: a short overview of the subject, shown in chat by default. Other skills can take it as input to plan an implementation, write a research document or write an article. A working file `research.md` keeps the state of the run. Development-phase topics (tooling, practices, architecture options, delivery problems) are the main use, and other topics are allowed.
+The output is a proposal draft: a short overview of the subject, shown in chat by default. Other skills can take it as input to plan an implementation, write a research document or write an article. A working file `research.md` keeps the state of the run. Development-phase topics (tooling, practices, architecture options, delivery problems) are the main use, and other topics are allowed. For a scholarly literature review with citation weighting and consensus labels, use [`perform-literature-review`](../perform-literature-review/SKILL.md).
 
 ### Inputs
 
@@ -57,7 +58,7 @@ The output is a proposal draft: a short overview of the subject, shown in chat b
 
 ## Instructions
 
-Keep every question <140 words, every gate summary <80 words and every other intermediate message <150 words. Texts inside `research.md` follow the caps in [references/research-template.md](references/research-template.md). Use no emojis anywhere. Draw diagrams as ASCII text. These rules are adapted from [refine-plan-mode](../refine-plan-mode/SKILL.md).
+Keep every question <140 words, every gate summary <80 words and every other intermediate message <150 words. Texts inside `research.md` follow the caps in [references/research-template.md](references/research-template.md). Use no emojis anywhere. Draw diagrams as ASCII text; when the person asks for a polished graphic or the deliverable embeds an image asset, activate skill [`create-svg-design`](../create-svg-design/SKILL.md) for it. These rules are adapted from [refine-plan-mode](../refine-plan-mode/SKILL.md).
 
 ### Glossary
 
@@ -84,7 +85,7 @@ Keep every question <140 words, every gate summary <80 words and every other int
 - [ ] **03**: 2-4 options, each stating what it does and its main consequence.
 - [ ] **04**: Asked through `vscode_askQuestions` with suggested options, the preferred one labeled "(recommended)", and free text for "Other".
 - [ ] **05**: Self-contained, with terms explained. Number batched questions (Q1, Q2) and ask at most 5 per round.
-- [ ] **06**: Put each question's full context in its own question-UI fields: `header` (title, up to 50 characters), `question` (title and one-line context, up to 200 characters), `message` (the rest of the context, no length limit), option labels and descriptions (consequences). Batched questions never share fields: no details of Q2..Qn in Q1, never "see above". Do not repeat the question text in chat before the UI call.
+- [ ] **06** (and **12**): Put each question's content in its own question-UI fields: `header` (short label, up to 50 characters), `question` (the key question as one sentence, up to 200 characters; never summaries or lists), `message` (context, findings and items to judge, no length limit), option labels and descriptions (consequences). Batched questions never share fields: no details of Q2..Qn in Q1, never "see above". Do not repeat the question text in chat before the UI call.
 - [ ] **07**: Phase gates summarize what was produced, open risks, and what each option causes next, in <80 words.
 - [ ] **08**: When the human asks for clarification, re-ask with more context (examples, files, impact) and never repeat the same wording.
 - [ ] **11**: Use the template `Q<n>: <title>` / context / `- A: (recommended) <option>. <consequences>.` Keep the whole question <140 words. Never apply a recommendation without the human's answer.
@@ -307,5 +308,6 @@ See [references/research-template.md](references/research-template.md) for the h
 - [`agentme-edr-005`](../../005-skill-scripts-and-composition.md) — Skill scripts and composition
 - [`agentme-edr-017`](../../017-skill-testing.md) — Skill testing
 - [refine-plan-mode](../refine-plan-mode/SKILL.md) — Source of the gate, questioning and navigation rules
+- [create-svg-design](../create-svg-design/SKILL.md) — Polished SVG graphics for deliverables
 - [get-web-contents](../../../application/skills/get-web-contents/SKILL.md) — Reads web pages
 - [get-web-search-contents](../../../application/skills/get-web-search-contents/SKILL.md) — Searches the web through the browser
