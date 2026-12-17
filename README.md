@@ -379,9 +379,32 @@ npx -y xdrs-core install
 # 2. manually, e.g. after adding scopes by hand
 npx -y xdrs-core index
 
-# 3. as a filedist postExtractCmd in .filedist.yml, when you run filedist directly
-#    postExtractCmd: ["npx", "xdrs-core", "index"]
+# 3. as a filedist post command, when you run filedist directly (see below)
 ```
+
+Using `filedist` directly instead of the `xdrs-core` bin, the index is not synced unless you register a post command. Either do it from the command line, which installs the package and saves the command to `.filedist.yml` in one step:
+
+```bash
+npx -y filedist install xdrs-core --output . \
+  --post-install-cmd "npx xdrs-core index" \
+  --post-update-cmd "npx xdrs-core index"
+```
+
+or add it by hand to an existing `.filedist.yml`:
+
+```yaml
+version: 1
+# runs after every install/update; adds installed scopes to .xdrs/index.md
+postInstallCmd: ["npx", "xdrs-core", "index"]
+postUpdateCmd: ["npx", "xdrs-core", "index"]
+sets:
+  - package: git:https://github.com/flaviostutz/agentme.git@main
+    selector:
+      files:
+        - .xdrs/agentme/**
+```
+
+Then `npx -y filedist` installs the sets and refreshes the root index (new scopes added, imported ones tagged `read-only`).
 
 Extension packages that ship their own `bin` can get the same behaviour with a three-line wrapper (declare `xdrs-core` as a peer dependency and do not ship a root index; it is created from the template when missing):
 
