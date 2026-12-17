@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       filedist:
-        specifier: ^0.41.0
-        version: 0.41.0
+        specifier: ^0.42.0
+        version: 0.42.0
       ignore:
         specifier: ^7.0.5
         version: 7.0.5
@@ -552,8 +552,8 @@ packages:
     resolution: {integrity: sha512-yzKZ9p15RNspCGYCvKlx8of/n7h+DHuBHkQRHxVjx5eNERz7uvoDGs11vgGcw4k9QRrrErdt7t9Rwp+Wetbzsw==}
     hasBin: true
 
-  filedist@0.41.0:
-    resolution: {integrity: sha512-/1VheanilJQ+BfWSQ0+Irv9t6KMVUoYq56PUfcUSdQSvn/dfY8Mt5CRpOPRIMdFioxnXIFLGjIT4elTlu/sEEA==}
+  filedist@0.42.0:
+    resolution: {integrity: sha512-BVY3uOk6UBGiYZsuNoYpmTV97gKMGXhdv6zeTQH2jA2BzOm7HYkh+oQ7P29XNXMLw8uFHrF6oAui3DE+Bgw1dQ==}
     hasBin: true
 
   fill-range@7.1.1:
@@ -1823,7 +1823,7 @@ snapshots:
       package-manager-detector: 1.6.0
       semver: 7.7.4
 
-  filedist@0.41.0:
+  filedist@0.42.0:
     dependencies:
       ignore: 7.0.5
       js-yaml: 4.1.1

@@ -1,13 +1,12 @@
 version: 1
 packages:
-  git:https://github.com/flaviostutz/agentme.git@main: 0772455d1ee8
-  git:https://github.com/flaviostutz/xdrs-core.git@main: 3bbe871c4ef9
+  git:https://github.com/flaviostutz/agentme.git@main: c0c19503d3fc
+  git:https://github.com/flaviostutz/xdrs-core.git@main: 87bc26ba1bc8
 sets:
   - package: git:https://github.com/flaviostutz/agentme.git@main
     selector:
       files:
         - .xdrs/agentme/**
-    output: {}
 files:
   .:
     - .xdrs/agentme/edrs/application/skills/select-relevant-xdrs/SKILL.md|https://github.com/flaviostutz/agentme.git|0772455d1ee8|file|22f26a7b3f0f|0
@@ -112,7 +111,6 @@ files:
     - .xdrs/agentme/edrs/application/125-coding-abstraction-practices.md|https://github.com/flaviostutz/agentme.git|0772455d1ee8|file|94b8a6a0bc0e|0
     - .xdrs/agentme/edrs/application/126-pragmatic-hexagonal-architecture.md|https://github.com/flaviostutz/agentme.git|0772455d1ee8|file|bc14ab515d86|0
     - .xdrs/agentme/edrs/application/127-external-system-adapter-skills.md|https://github.com/flaviostutz/agentme.git|0772455d1ee8|file|bf0574eefd3b|0
-    - .xdrs/agentme/edrs/application/128-browser-automation-foundation.md|https://github.com/flaviostutz/agentme.git|0772455d1ee8|file|f9e23cdd8865|0
     - .xdrs/agentme/edrs/application/141-ai-llm-development-standards.md|https://github.com/flaviostutz/agentme.git|0772455d1ee8|file|a83eb0458467|0
     - .xdrs/agentme/edrs/application/142-ai-agents-development-standards.md|https://github.com/flaviostutz/agentme.git|0772455d1ee8|file|db4bfc4427e2|0
     - .xdrs/agentme/edrs/application/143-ai-agents-quality-standards.md|https://github.com/flaviostutz/agentme.git|0772455d1ee8|file|0a36359e354e|0
@@ -323,7 +321,6 @@ files:
     - .xdrs/agentme/edrs/application/skills/get-openalex-contents/scripts/src/shared/errors.ts|https://github.com/flaviostutz/agentme.git|0772455d1ee8|file|1de916788ec7|0
     - .xdrs/agentme/edrs/application/skills/get-openalex-contents/scripts/tsconfig.json|https://github.com/flaviostutz/agentme.git|0772455d1ee8|file|f9f3d814b8c5|0
     - .xdrs/agentme/edrs/application/skills/get-web-contents/Makefile|https://github.com/flaviostutz/agentme.git|0772455d1ee8|file|c2def19035f0|0
-    - .xdrs/agentme/edrs/application/skills/get-web-contents/SKILL.md|https://github.com/flaviostutz/agentme.git|0772455d1ee8|file|8c21aa94e064|0
     - .xdrs/agentme/edrs/application/skills/get-web-contents/SKILL.test.md|https://github.com/flaviostutz/agentme.git|0772455d1ee8|file|40520aab8e7e|0
     - .xdrs/agentme/edrs/application/skills/get-web-contents/scripts/Makefile|https://github.com/flaviostutz/agentme.git|0772455d1ee8|file|b310130024a0|0
     - .xdrs/agentme/edrs/application/skills/get-web-contents/scripts/README.md|https://github.com/flaviostutz/agentme.git|0772455d1ee8|file|292f8ba8d987|0
@@ -351,7 +348,6 @@ files:
     - .xdrs/agentme/edrs/application/skills/get-web-contents/scripts/src/shared/errors.ts|https://github.com/flaviostutz/agentme.git|0772455d1ee8|file|1de916788ec7|0
     - .xdrs/agentme/edrs/application/skills/get-web-contents/scripts/tsconfig.json|https://github.com/flaviostutz/agentme.git|0772455d1ee8|file|f9f3d814b8c5|0
     - .xdrs/agentme/edrs/application/skills/get-web-search-contents/Makefile|https://github.com/flaviostutz/agentme.git|0772455d1ee8|file|2b8c6ebee5e0|0
-    - .xdrs/agentme/edrs/application/skills/get-web-search-contents/SKILL.md|https://github.com/flaviostutz/agentme.git|0772455d1ee8|file|30314d7581d4|0
     - .xdrs/agentme/edrs/application/skills/get-web-search-contents/SKILL.test.md|https://github.com/flaviostutz/agentme.git|0772455d1ee8|file|950818458396|0
     - .xdrs/agentme/edrs/application/skills/get-web-search-contents/scripts/Makefile|https://github.com/flaviostutz/agentme.git|0772455d1ee8|file|eb4218180ca8|0
     - .xdrs/agentme/edrs/application/skills/get-web-search-contents/scripts/README.md|https://github.com/flaviostutz/agentme.git|0772455d1ee8|file|ee3b9fccb3f9|0
@@ -395,7 +391,6 @@ files:
     - .xdrs/agentme/edrs/application/skills/get-web-search-contents/scripts/src/shared/errors.ts|https://github.com/flaviostutz/agentme.git|0772455d1ee8|file|1de916788ec7|0
     - .xdrs/agentme/edrs/application/skills/get-web-search-contents/scripts/tsconfig.json|https://github.com/flaviostutz/agentme.git|0772455d1ee8|file|626946b02cd7|0
     - .xdrs/agentme/edrs/application/skills/open-browser-playwright/Makefile|https://github.com/flaviostutz/agentme.git|0772455d1ee8|file|cd0864302830|0
-    - .xdrs/agentme/edrs/application/skills/open-browser-playwright/SKILL.md|https://github.com/flaviostutz/agentme.git|0772455d1ee8|file|2fbbc02c7e7e|0
     - .xdrs/agentme/edrs/application/skills/open-browser-playwright/SKILL.test.md|https://github.com/flaviostutz/agentme.git|0772455d1ee8|file|e8730de5a4e3|0
     - .xdrs/agentme/edrs/application/skills/open-browser-playwright/scripts/Makefile|https://github.com/flaviostutz/agentme.git|0772455d1ee8|file|b2b8ca9567bf|0
     - .xdrs/agentme/edrs/application/skills/open-browser-playwright/scripts/README.md|https://github.com/flaviostutz/agentme.git|0772455d1ee8|file|9d64b5faff94|0
@@ -598,5 +593,9 @@ files:
     - .xdrs/agentme/edrs/principles/skills/resolve-pr-comments/scripts/tsconfig.json|https://github.com/flaviostutz/agentme.git|0772455d1ee8|file|f9f3d814b8c5|0
     - .xdrs/agentme/index.md|https://github.com/flaviostutz/agentme.git|0772455d1ee8|file|35d745304d82|0
     - .agents/skills/refine-plan-mode|https://github.com/flaviostutz/agentme.git|0772455d1ee8|symlink|4fdb0a602a7f|0
-checksum: 307babe062e8
+    - .xdrs/agentme/edrs/application/128-browser-automation-foundation.md|https://github.com/flaviostutz/agentme.git|c0c19503d3fc|file|68fe4c87c96a|0
+    - .xdrs/agentme/edrs/application/skills/get-web-contents/SKILL.md|https://github.com/flaviostutz/agentme.git|c0c19503d3fc|file|7e1165608ba5|0
+    - .xdrs/agentme/edrs/application/skills/get-web-search-contents/SKILL.md|https://github.com/flaviostutz/agentme.git|c0c19503d3fc|file|6f83f3847ddc|0
+    - .xdrs/agentme/edrs/application/skills/open-browser-playwright/SKILL.md|https://github.com/flaviostutz/agentme.git|c0c19503d3fc|file|73358dd43998|0
+checksum: a29e5bd8e27d
 
