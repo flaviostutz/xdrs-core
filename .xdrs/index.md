@@ -8,7 +8,7 @@ XDRS scopes listed last override the ones listed first
 
 Default ordering by scope type: `core → reference → platform → standard → _local`
 
-Scopes tagged `disabled` MUST be ignored; `extends-only` scopes apply only via extends (see _core-adr-policy-022)
+Scopes tagged `disabled` MUST be ignored; `extends-only` scopes apply only via extends; `read-only` scopes MUST NOT be edited (see _core-adr-policy-022)
 
 ### _core
 
@@ -20,7 +20,7 @@ Defines how XDRS framework work
 ### agentme
 
 Curated library of XDRs and skills encoding best practices for AI coding agents across JavaScript, Go, and Python projects.
-[View scope agentme](agentme/index.md)
+[View scope agentme](agentme/index.md) `read-only`
 
 ---
 

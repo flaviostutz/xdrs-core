@@ -103,7 +103,7 @@ Different teams at different organizational levels make decisions that apply to 
 
 ### Automatic root index
 
-The root index `.xdrs/index.md` lists every installed scope, in the right order, so agents always know which scopes exist. You don't maintain it by hand: when you install or update a package with `xdrs-core` (or any extension package built on it), each new scope is added as a block with its description and link. Blocks of scopes whose folder is gone are cleaned up, while your activation tags (`disabled`, `extends-only`) and hand-written text are left alone. Run it any time with `npx xdrs-core index`, skip it with `--index=false`. Details in [Root index sync](#root-index-sync).
+The root index `.xdrs/index.md` lists every installed scope, in the right order, so agents always know which scopes exist. You don't maintain it by hand: when you install or update a package with `xdrs-core` (or any extension package built on it), each new scope is added as a block with its description and link. Blocks of scopes whose folder is gone are cleaned up, while your activation tags (`disabled`, `extends-only`, `read-only`) and hand-written text are kept; imported scopes get the `read-only` tag added. Run it any time with `npx xdrs-core index`, skip it with `--index=false`. Details in [Root index sync](#root-index-sync).
 
 ### Scope types
 
@@ -188,14 +188,18 @@ The `checkout` scope in [examples/typed-scope](examples/typed-scope) uses a cust
 Every installed scope MUST be linked exactly once in `.xdrs/index.md`, and its non-meta policies apply globally by default. Consumers narrow that with an activation tag placed right after the link:
 
 ```markdown
-Scopes tagged `disabled` MUST be ignored; `extends-only` scopes apply only via extends (see _core-adr-policy-022)
+Scopes tagged `disabled` MUST be ignored; `extends-only` scopes apply only via extends; `read-only` scopes MUST NOT be edited (see _core-adr-policy-022)
 
-[View scope ecomm-ref-payments](ecomm-ref-payments/index.md) `extends-only`
+[View scope ecomm-ref-payments](ecomm-ref-payments/index.md) `extends-only` `read-only`
 [View scope legacy-standards](legacy-standards/index.md) `disabled`
+[View scope agentme](agentme/index.md) `read-only`
 ```
+
+Tags combine in any order, each at most once.
 
 - `extends-only`: the scope's policies apply only through scopes that list it in `extends:`.
 - `disabled`: the scope is ignored; enabled scopes that follow, extend or take their type from it become READ-ONLY, while a disabled scope may depend on other disabled scopes freely.
+- `read-only`: the scope is imported and authored in another repository. Agents never edit it, writing skills never pick it as a target, and lint skips its files unless run with `--all`. `xdrs-core index` adds the tag to every scope that has files in the nearest `.filedist.lock` or whose folder name matches `--read-only=<globs>`; it never removes a tag. Lint never reads the lock, so a consumer whose root index has no `read-only` tags gets imported scopes linted until `npx xdrs-core index` runs (it runs after every install, update or remove).
 - Scope authors declare `extends-only: true` in the scope `index.md` frontmatter when the scope is meant only to be extended; lint requires the root index tag to match.
 - The root index belongs to the consumer: packages ship it unmanaged so tags survive reinstalls.
 - Installing or updating through `xdrs-core` (or any bin built on it) adds new scopes to the root index automatically. Existing blocks, tags and hand-edited text are kept. Run it manually with `npx xdrs-core index` and opt out with `--index=false`. See [Automatic root index](#automatic-root-index) and [Root index sync](#root-index-sync).
@@ -328,7 +332,7 @@ The published package exposes the `xdrs-core` CLI.
 
 - `npx -y xdrs-core` (or `install`) installs or updates the managed XDRS files; `npx -y xdrs-core check` fails if managed files drifted from the package. Both are delegated to [filedist](https://github.com/flaviostutz/filedist) (run `--help` for all options). After a successful `install`, `update` or `remove` run through the `xdrs-core` bin, the root index is synced (see [Root index sync](#root-index-sync)); pass `--index=false` to skip it.
 - `npx -y xdrs-core index [path]` adds installed scopes to `.xdrs/index.md` and cleans up what is gone.
-- `npx -y xdrs-core lint [path]` validates the XDRS tree. Scopes whose files are listed in the `.filedist.lock` written by filedist are treated as external and skipped; use `--all` to include them.
+- `npx -y xdrs-core lint [path]` validates the XDRS tree. Scopes tagged `read-only` in the root index are treated as external and skipped; use `--all` to include them. Lint never reads `.filedist.lock`: `xdrs-core index` is what turns the lock into tags.
 
 The `lint` command reads `.xdrs/**` (or `[path]` directly when it contains an `index.md`) and reports errors citing the violated Policy rule. It checks:
 
@@ -352,11 +356,15 @@ npx -y xdrs-core index --regenerate --cleanup-orphans=false
 
 ### Root index sync
 
-`xdrs-core index [path]` keeps `.xdrs/index.md` aligned with the scope folders under `.xdrs/` ([_core-adr-policy-022](.xdrs/_core/adrs/principles/022-scope-activation.md), rules 10 to 13). `[path]` is the workspace folder (its `.xdrs` is used) or the XDRS root folder; `--output <dir>` is accepted as an alternative so the command can run as a `postExtractCmd`.
+`xdrs-core index [path]` keeps `.xdrs/index.md` aligned with the scope folders under `.xdrs/` ([_core-adr-policy-022](.xdrs/_core/adrs/principles/022-scope-activation.md), rules 10 to 14). `[path]` is the workspace folder (its `.xdrs` is used) or the XDRS root folder; `--output <dir>` is accepted as an alternative so the command can run as a `postExtractCmd`.
 
 - A folder under `.xdrs/` with an `index.md` is a scope, except `_local`, which is never listed. A new scope is inserted as a block (`### name`, description from its frontmatter, link) ordered by scope type (`core`, `reference`, `platform`, `standard`; a multi-type scope takes its latest type; custom and `compiled` types count as `standard`) and then by name, always before `_local`.
 - Scopes tagged `extends-only: true` get the `` `extends-only` `` tag and the activation legend.
-- Existing blocks, tags, order and hand-edited text are left alone; a scope that is linked outside a block is skipped with a warning.
+- Read-only detection (`--read-only=<globs>`, repeatable or comma separated, matched on the scope folder name): a scope is tagged `` `read-only` `` when it has a file in the nearest `.filedist.lock` or matches a glob. `--ignore-filedist` skips the lock. The tag is added to new blocks and to existing links, never removed, and the legend line is added or upgraded.
+  ```
+  npx xdrs-core index --read-only="acme-*,shared" --ignore-filedist=true
+  ```
+- Existing blocks, tags, order and hand-edited text are left alone (apart from the `read-only` additions above); a scope that is linked outside a block is skipped with a warning.
 - Cleanup (disable with `--cleanup-orphans=false`) removes blocks whose scope folder is gone, the legacy `[OTHER SCOPES HERE]` placeholder, empty sections and duplicated `---`. It is skipped when no scope folder is found at all, so after a full `remove` (which deletes every scope folder) the old blocks stay until you run `npx xdrs-core index` with at least one scope present, or edit the file.
 - `--regenerate` also reorders blocks by scope type and fills missing descriptions.
 - The index is kept within 2600 words: the descriptions written by the tool are shortened evenly (ending with `[...]`, never below 10 words) and the command fails without writing when that is not enough.

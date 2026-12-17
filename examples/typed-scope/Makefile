@@ -31,6 +31,14 @@ test-index-sync:
 	cp output/.xdrs/index.md output/index.before.md
 	pnpm exec xdrs-core index ./output
 	diff output/index.before.md output/.xdrs/index.md
+	# read-only globs tag matching scopes, keep their other tags and are idempotent (see _core-adr-policy-022.14)
+	pnpm exec xdrs-core index ./output --read-only="ecomm-ref-*,checkout"
+	grep -q '^\[View scope ecomm-ref-payments\](ecomm-ref-payments/index.md) `extends-only` `read-only`$$' output/.xdrs/index.md
+	grep -q '^\[View scope checkout\](checkout/index.md) `read-only`$$' output/.xdrs/index.md
+	pnpm exec xdrs-core lint ./output
+	cp output/.xdrs/index.md output/index.before.md
+	pnpm exec xdrs-core index ./output --read-only="ecomm-ref-*,checkout"
+	diff output/index.before.md output/.xdrs/index.md
 	# cleanup: legacy placeholder, a block of a scope that is gone and a duplicated separator
 	printf '\n### gone-scope\n\nNot installed anymore.\n\n[View scope gone-scope](gone-scope/index.md)\n\n---\n\n[OTHER SCOPES HERE]\n\n---\n\n---\n' >> output/.xdrs/index.md
 	pnpm exec xdrs-core index ./output

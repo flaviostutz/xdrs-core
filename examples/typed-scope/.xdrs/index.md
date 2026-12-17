@@ -8,13 +8,13 @@ XDRS scopes listed last override the ones listed first
 
 Default ordering by scope type: `core → reference → platform → standard → _local`
 
-Scopes tagged `disabled` MUST be ignored; `extends-only` scopes apply only via extends (see _core-adr-policy-022)
+Scopes tagged `disabled` MUST be ignored; `extends-only` scopes apply only via extends; `read-only` scopes MUST NOT be edited (see _core-adr-policy-022)
 
 ### _core
 
 Base XDRS framework standards. Defines document types, subjects, scope structure, and scope-type policies for all built-in types.
 
-[View scope _core](_core/index.md)
+[View scope _core](_core/index.md) `read-only`
 
 ---
 
