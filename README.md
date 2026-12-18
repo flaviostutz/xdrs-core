@@ -386,8 +386,8 @@ Using `filedist` directly instead of the `xdrs-core` bin, the index is not synce
 
 ```bash
 npx -y filedist install xdrs-core --output . \
-  --post-install-cmd "npx xdrs-core index" \
-  --post-update-cmd "npx xdrs-core index"
+  --post-install-cmd "npx -y xdrs-core index" \
+  --post-update-cmd "npx -y xdrs-core index"
 ```
 
 or add it by hand to an existing `.filedist.yml`:
@@ -395,8 +395,8 @@ or add it by hand to an existing `.filedist.yml`:
 ```yaml
 version: 1
 # runs after every install/update; adds installed scopes to .xdrs/index.md
-postInstallCmd: ["npx", "xdrs-core", "index"]
-postUpdateCmd: ["npx", "xdrs-core", "index"]
+postInstallCmd: [["npx", "-y", "xdrs-core", "index"]]
+postUpdateCmd: [["npx", "-y", "xdrs-core", "index"]]
 sets:
   - package: git:https://github.com/flaviostutz/agentme.git@main
     selector:
