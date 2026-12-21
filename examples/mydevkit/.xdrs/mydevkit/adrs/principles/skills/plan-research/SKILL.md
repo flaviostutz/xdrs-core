@@ -6,8 +6,9 @@ description: >
   research document is written.
 metadata:
   author: flaviostutz
-  version: "1.1.0"
-  updated: 2026-09-24
+  version: "1.2.0"
+  updated: 2026-12-21
+  deps-skills: "../imagine-scenarios/SKILL.md"
 ---
 
 ## Overview
@@ -41,10 +42,14 @@ research questions those scenarios raise.
 
 ## Instructions
 
+### Pre-flight
+
+Check that `../imagine-scenarios/SKILL.md` exists, resolved from the real location of this SKILL.md (not through an `.agents/skills/` symlink). If it is missing, warn the user (<60 words) and halt unless the user explicitly says to proceed anyway.
+
 ### Phase 1: Imagine scenarios
 
 1. Read the topic provided by the caller.
-2. Read and follow `../imagine-scenarios/SKILL.md` in full to generate 3-5 "what if" scenarios
+2. Read and follow [imagine-scenarios](../imagine-scenarios/SKILL.md) in full to generate 3-5 "what if" scenarios
    for the topic.
 
 ### Phase 2: Draft the plan

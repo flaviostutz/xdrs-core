@@ -6,8 +6,9 @@ description: >
   IMRAD research document.
 metadata:
   author: flaviostutz
-  version: "1.1.0"
-  updated: 2026-09-24
+  version: "1.2.0"
+  updated: 2026-12-21
+  deps-skills: "../plan-research/SKILL.md"
 ---
 
 ## Overview
@@ -39,16 +40,16 @@ in a small table, and applies a final checklist before returning the result.
 
 - None.
 
-### Runtime Requirements
-
-- `make` and `zip` on PATH for bundling.
-
 ## Instructions
+
+### Pre-flight
+
+Check that `../plan-research/SKILL.md` exists, resolved from the real location of this SKILL.md (not through an `.agents/skills/` symlink). If it is missing, warn the user (<60 words) and halt unless the user explicitly says to proceed anyway.
 
 ### Phase 1: Plan the research
 
 1. Read the topic provided by the caller.
-2. Read and follow `../plan-research/SKILL.md` in full to produce a numbered research plan for
+2. Read and follow [plan-research](../plan-research/SKILL.md) in full to produce a numbered research plan for
    the topic (which itself imagines scenarios via `imagine-scenarios`).
 
 ### Phase 2: Populate the findings table
