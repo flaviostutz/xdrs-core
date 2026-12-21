@@ -28,7 +28,7 @@ The keys live under `metadata:` of the `SKILL.md` frontmatter defined in [`_core
 | `deps-skills` | Other skills used at runtime | `../write-policy/SKILL.md` |
 | `deps-scripts` | Script packages used at runtime, by package entry file | `../fetch-data/scripts/src/index.ts` |
 | `deps-res` | XDRS resources required at runtime | `../../003-skill-standards.md` |
-| `deps-bin` | Binaries expected on the PATH | `git, npx` |
+| `deps-bin` | Binaries expected on the PATH, each with an optional minimum version | `git, node>=18` |
 
 #### 01-deps-keys-must-be-single-line-strings
 
@@ -48,7 +48,7 @@ Each `deps-res` entry MUST be a relative path to an existing file, such as a Pol
 
 #### 05-deps-bin-must-list-bare-command-names
 
-Each `deps-bin` entry MUST be a bare command name made of letters, digits, `.`, `_`, `+` and `-`, and starting with a letter or digit, for example `git` or `npx`. Paths, spaces and shell characters MUST NOT be used, so a name can always be checked safely with `command -v`. Binaries needed only conditionally MUST be declared too.
+Each `deps-bin` entry MUST be a bare command name made of letters, digits, `.`, `_`, `+` and `-`, and starting with a letter or digit, for example `git` or `npx`. It MAY be followed by a minimum version as `>=` and a dotted number of one to three parts, with no spaces, for example `node>=18` or `git>=2.40.1`. No other version operator, range, path, space or shell character MUST be used, so the name can always be checked safely with `command -v`. Binaries needed only conditionally MUST be declared too. Entries are unique by command name, so the same binary MUST NOT be listed twice with different versions.
 
 #### 06-paths-must-resolve-from-real-skill-location
 
@@ -64,11 +64,11 @@ Every `deps-skills` and `deps-res` entry MUST be linked as a relative Markdown l
 
 #### 09-preflight-must-be-first-step-when-dependencies-exist
 
-A skill declaring any `deps-*` key MUST make Pre-flight its first step: the first `###` heading under `## Instructions`, or the first list item when `## Instructions` has no `###` headings. The heading or item MUST contain the word "Pre-flight". Its text MUST mention every declared entry verbatim, as written in the metadata. The step checks that each declared file exists, resolved from the real `SKILL.md` location, and that each binary is on the PATH. The wording is written inline in each skill, with no shared module.
+A skill declaring any `deps-*` key MUST make Pre-flight its first step: the first `###` heading under `## Instructions`, or the first list item when `## Instructions` has no `###` headings. The heading or item MUST contain the word "Pre-flight". Its text MUST mention every declared entry verbatim, as written in the metadata. The step checks that each declared file exists, resolved from the real `SKILL.md` location, and that each binary is on the PATH. For a binary with a minimum version, the step also checks that the installed version, read with the binary's version flag (usually `--version`), is at least that version. The wording is written inline in each skill, with no shared module.
 
 #### 10-preflight-must-halt-on-missing-dependency
 
-When any declared item is missing, Pre-flight MUST warn the user with the list of missing items in under 60 words and MUST halt, per the halt behavior in [`_core-adr-policy-023`](023-skill-runtime-standards.md). The skill proceeds only when the user explicitly says to proceed anyway.
+When any declared item is missing, or a binary is older than its declared minimum version, Pre-flight MUST warn the user with the list of failing items in under 60 words and MUST halt, per the halt behavior in [`_core-adr-policy-023`](023-skill-runtime-standards.md). The skill proceeds only when the user explicitly says to proceed anyway.
 
 #### 11-preflight-must-not-exist-without-dependencies
 

@@ -6,7 +6,7 @@ description: >
   Activate this skill when the user asks to create, add, or write a new skill, agent skill, or SKILL.md file.
 metadata:
   author: flaviostutz
-  version: "1.5.0"
+  version: "1.6.0"
   updated: 2026-12-21
   deps-res: "../.assets/scope-placement.md, ../.assets/prerequisites-gate.md, ../.assets/scope-selection.md, ../.assets/meta-policy-compliance.md, ../.assets/lint-verification.md, ../../001-xdrs-standards.md, ../../003-skill-standards.md, ../../023-skill-runtime-standards.md, ../../025-skill-dependencies.md"
   deps-bin: "npx"
@@ -110,7 +110,7 @@ metadata:
   deps-skills: "[optional, comma-separated relative paths, e.g. ../other-skill/SKILL.md]"
   deps-scripts: "[optional, e.g. ../other-skill/scripts/src/index.ts]"
   deps-res: "[optional, e.g. ../../003-skill-standards.md]"
-  deps-bin: "[optional, bare command names, e.g. git, npx]"
+  deps-bin: "[optional, bare command names with an optional minimum version, e.g. git, node>=18]"
 ---
 
 ## Overview
@@ -154,7 +154,7 @@ metadata:
 [Blanket cap line, e.g. "Keep every question and intermediate message <100 words and the final summary <150 words."]
 
 ### Pre-flight
-[Only when any deps-* key is set; otherwise omit. First step. Name every declared entry exactly as written in the metadata, check that files exist (resolved from the real SKILL.md location, not a symlink) and binaries are on the PATH (`command -v`), and on any miss warn the user (<60 words) and halt unless the user explicitly says to proceed.]
+[Only when any deps-* key is set; otherwise omit. First step. Name every declared entry exactly as written in the metadata, check that files exist (resolved from the real SKILL.md location, not a symlink) and binaries are on the PATH (`command -v`) and meet any declared `>=` minimum version (read with `--version`), and on any miss warn the user (<60 words) and halt unless the user explicitly says to proceed.]
 
 ### Phase 1: …
 [Step-by-step agent instructions organized into named phases. Use imperative language and include verification or acceptance criteria at the end of the task or major phases. State "<N words" in each step that produces natural-language content not covered by the blanket line or a template.]
@@ -207,7 +207,7 @@ Before writing files, verify:
 8. **Meta-policy compliance**: Run the shared module at [meta-policy-compliance.md](../.assets/meta-policy-compliance.md). Substitute `[DOCUMENT]` with `skill`.
 9. **Output caps**: Does every natural-language content the skill generates (files, messages, questions, summaries, external posts) have exactly one "<N words" cap or "(uncapped: <reason>)" marker, with code and structured data unmarked?
 10. **Work files**: If the skill creates files at runtime, do its Instructions restate the run folder, `.work/`, OS temp dir and `results-path:` rules from `_core-adr-policy-023`, or an explicit alternative location?
-11. **Dependencies**: Are runtime needs declared in `deps-*` (existing relative paths, bare binary names, each linked in `## Instructions` where applicable), is Pre-flight the first step only when a key is set and does it name every entry, and are authoring-only references kept out of `deps-res`?
+11. **Dependencies**: Are runtime needs declared in `deps-*` (existing relative paths, bare binary names with an optional `>=` minimum version, each linked in `## Instructions` where applicable), is Pre-flight the first step only when a key is set and does it name every entry, and are authoring-only references kept out of `deps-res`?
 
 If any check fails, revise before continuing.
 
