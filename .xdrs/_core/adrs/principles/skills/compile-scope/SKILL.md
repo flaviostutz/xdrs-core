@@ -4,7 +4,7 @@ description: >
   Compiles or updates any scope declaring `scope-type: compiled` from its configured external sources. Reads compilation meta-policies to discover sources, fetches content (git clone, local copy, or web scrape), plans policy changes, migrates policies one at a time with structured format, `## Source` sections, and `**compilation-note:**` markers, then runs lint and review. Documents source inconsistencies without inventing fixes. Activate when the user asks to compile, update, sync, refresh, or recompile a compiled scope.
 metadata:
   author: flaviostutz
-  version: "1.7.0"
+  version: "1.8.0"
   updated: 2026-12-21
   deps-skills: "../review/SKILL.md"
   deps-res: "../../019-compiled-scope-type.md, ../../008-policy-structured-standards.md"
@@ -117,6 +117,7 @@ For each TODO item marked CREATE or UPDATE, in sequence:
 1. **Write the policy file** (<2600 words, per `_core-adr-policy-002`) following [`_core-adr-policy-019`](../../019-compiled-scope-type.md) and [`_core-adr-policy-008`](../../008-policy-structured-standards.md):
    - Use standard policy frontmatter: `name`, `description`, `apply-to` (<40 words), `valid-from`. Generate these from the source text; they are exempt from the no-invented-content rule per policy-019 rule 05. Do NOT add `sync-date` to compiled policies; it lives only in the scope `index.md` (`_core-adr-policy-024.07-compiled-scopes`).
    - Use structured numbered rule blocks for all claims (per `_core-adr-policy-008`).
+   - When the policy reaches 90% of the hard cap (`_core-adr-policy-002`), stop and split it by source section into an additional policy, adding it to the TODO list, instead of trimming in rounds.
    - Transcribe source content faithfully. Do NOT invent, infer beyond what the source states, or fill gaps. Preserve ambiguities as-is.
 
 2. **Add a `**compilation-note:**` marker** inside a rule body only when the mapping from source to rule is not obvious — for example: indirect references, conclusions drawn by connecting multiple source sections, interpretations that required judgment, or cases where the same source passage could be read differently. Do NOT add a marker when the rule is a direct, literal transcription of a single source statement. Place the marker as a new sentence at the end of the rule body and keep it <60 words. Example:

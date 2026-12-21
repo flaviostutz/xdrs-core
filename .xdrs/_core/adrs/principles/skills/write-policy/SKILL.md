@@ -5,7 +5,7 @@ description: >
   Activate this skill when the user asks to create, add, or write a new Policy (ADR, BDR, or EDR).
 metadata:
   author: flaviostutz
-  version: "1.5.0"
+  version: "1.6.0"
   updated: 2026-12-21
   deps-res: "../.assets/scope-placement.md, ../.assets/prerequisites-gate.md, ../.assets/scope-selection.md, ../.assets/meta-policy-compliance.md, ../.assets/lint-verification.md, ../../001-xdrs-standards.md, ../../002-policy-standards.md, ../../008-policy-structured-standards.md, ../../017-policy-numbering-ranges.md"
   deps-bin: "npx>=7"
@@ -170,6 +170,7 @@ valid-from: [Required. ISO date YYYY-MM-DD. Defaults to today's date when not sp
 ```
 
 Mandatory rules to apply while drafting:
+- Check the body word count while drafting. When the draft reaches 90% of the hard cap defined in `_core-adr-policy-002`, split it before adding more content instead of trimming in rounds: rules of another concern go to a new linked Policy, procedures and templates to a Skill or guide.
 - Always include frontmatter `apply-to:`. Use `All scopes` when the decision applies broadly, or a more specific description when the decision is narrowly scoped.
 - Always include frontmatter `valid-from:`. Use today's date in `YYYY-MM-DD` format when the user does not specify a date.
 - Use `valid-from:` only with `YYYY-MM-DD` ISO format.
@@ -188,7 +189,7 @@ Mandatory rules to apply while drafting:
 
 Check every item before finalizing:
 
-1. **Length**: Is it within the Policy file cap and every template section cap? Trim verbose explanations. Move detailed skills to a separate file and link.
+1. **Length**: Is it within the Policy file cap and every template section cap? Trim verbose explanations. Move detailed skills to a separate file and link. If it is at 90% of the hard cap or more (`_core-adr-policy-002`), split it now rather than squeezing it under the cap in further rounds.
 2. **Frontmatter**: Are `apply-to:` and `valid-from:` both present? `apply-to:` must describe the applicable context (use `All scopes` when broadly applicable). `valid-from:` must be set (use today's date if the user did not specify one).
 3. **Normative language**: Does every normative requirement in the Details and Decision Outcome sections use uppercase BCP 14 keywords per `_core-adr-policy-001`? Replace any lowercase `must`/`should`/`may` that express requirements, prohibitions, or permissions with MUST/MUST NOT, SHOULD/SHOULD NOT, or MAY/OPTIONAL respectively. Lowercase forms are only acceptable in Context sections, question statements, or when used with their ordinary English meaning.
 4. **Originality**: Does every sentence add value that cannot be found in a generic web search? Remove obvious advice. Keep only the project-specific decision.
